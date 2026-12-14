@@ -1,0 +1,117 @@
+import { PillButton } from "@/components/PillButton";
+
+const members = [
+  { name: "Abyan Zaki Nabilio", role: "Vokal & Gitar" },
+  { name: "Rizal Taufik", role: "Gitar" },
+  { name: "Bagus 'Gogon' Patria", role: "Bass" },
+  { name: "Surya Fikri Asshidiq", role: "Drum" },
+];
+
+export function About({ full = false }: { full?: boolean }) {
+  return (
+    <section id="about" className="py-16 px-6">
+      <div className="mx-auto max-w-4xl">
+        {/* Judul Dekoratif Atas */}
+        <div className="text-center mb-10">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 mb-1">
+            {full ? "BAND PROFILE & BIOGRAPHY" : "NEW RELEASE OUT NOW"}
+          </p>
+          {full ? (
+            <h1 className="text-3xl md:text-4xl font-black uppercase tracking-wider text-amber-500">
+              GALURA TROPIKALIA
+            </h1>
+          ) : (
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-wider text-amber-500">
+              GALURA TROPIKALIA
+            </h2>
+          )}
+        </div>
+
+        <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          {/* Stempel Melingkar di Pojok Kiri Atas Foto */}
+          <div className="hidden md:flex absolute -top-6 -left-6 z-10 w-20 h-20 rounded-full border border-dashed border-zinc-800 bg-white/90 items-center justify-center text-center p-2 rotate-[-12deg]">
+            <span className="font-mono text-[8px] font-bold uppercase leading-tight">
+              JATINANGOR SURF ROCK •
+            </span>
+          </div>
+
+          {/* Kolom Kiri: Foto Persegi */}
+          <div className="md:col-span-6 aspect-square bg-emerald-900/10 border border-zinc-200 flex items-center justify-center p-6">
+            <span className="font-mono text-xs text-zinc-400 text-center">
+              [ Foto Band - Galura Tropikalia ]
+            </span>
+          </div>
+
+          {/* Kolom Kanan: Deskripsi Monospace */}
+          <div className="md:col-span-6 space-y-4">
+            <h3 className="text-xl font-black tracking-tight">The Panturas</h3>
+            <p className="font-mono text-xs leading-relaxed text-zinc-600">
+              The Panturas adalah kuartet surf rock kontemporer asal Jatinangor
+              yang memadukan energi musik selancar klasik dengan sentuhan budaya
+              pesisir Nusantara, Sunda, hingga irama tropis yang hangat dan
+              penuh cerita.
+            </p>
+            <p className="font-mono text-xs leading-relaxed text-zinc-600">
+              Lewat eksplorasi bunyi gitar reverb yang khas dan lirik jenaka
+              maupun puitis, mereka terus membawa gelombang baru di kancah musik
+              independen.
+            </p>
+            {!full && (
+              <div className="pt-2">
+                <PillButton href="/about">Lihat Selengkapnya</PillButton>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {full && (
+          <div className="mt-14 pt-12 border-t border-zinc-200 space-y-10">
+            <div className="space-y-3">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                PERJALANAN MUSIK
+              </p>
+              <h2 className="text-xl font-black">
+                Dari Jatinangor Menjelajah Pesisir Nusantara
+              </h2>
+              <p className="font-mono text-xs leading-relaxed text-zinc-600">
+                Berawal dari kampus di Jatinangor pada tahun 2016, The Panturas
+                tumbuh dari panggung-panggung kolektif hingga festival musik
+                lintas kota dan mancanegara. Setelah merilis album debut{" "}
+                <em>Mabuk Laut</em> (2018) dan <em>Ombak Banyu Asmara</em>{" "}
+                (2021), mereka terus memperluas lanskap bunyi lewat mini album{" "}
+                <em>Galura Tropikalia</em> (2024) yang kental memadukan lirik
+                berbahasa Sunda dengan energi surf rock modern.
+              </p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-4">
+                PERSONEL
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                {members.map((member) => (
+                  <div
+                    key={member.name}
+                    className="border border-zinc-200 p-4 bg-zinc-50/50"
+                  >
+                    <p className="font-bold text-xs text-zinc-900">
+                      {member.name}
+                    </p>
+                    <p className="font-mono text-[10px] text-zinc-500 mt-1">
+                      {member.role}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <PillButton href="/music">Jelajahi Musik</PillButton>
+              <PillButton href="/">Kembali ke Home</PillButton>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
