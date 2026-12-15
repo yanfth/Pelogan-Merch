@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import keranjangIcon from "./Assets/Keranjang.png";
+import logoText from "./Assets/LogoText.png";
 import profileIcon from "./Assets/Profile.png";
 
 const navItems = [
@@ -23,11 +24,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-black text-white px-6 py-3">
       <div className="mx-auto max-w-6xl px-[7px] flex items-center justify-between">
-        <Link
-          href="/"
-          className="font-black tracking-tighter text-lg uppercase italic"
-        >
-          PELOGAN2911
+        <Link href="/" className="flex items-center">
+          <Image
+            src={logoText}
+            alt="PELOGAN2911"
+            className="h-15 w-auto object-contain scale-[1.8] origin-left"
+            priority
+          />
         </Link>
 
         <div className="flex items-center gap-6">
@@ -49,7 +52,10 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3 font-mono text-xs">
-            <button aria-label="Profile" className="hover:opacity-80 transition-opacity">
+            <button
+              aria-label="Profile"
+              className="hover:opacity-80 transition-opacity"
+            >
               <Image
                 src={profileIcon}
                 alt="Profile"
@@ -58,7 +64,10 @@ export function Navbar() {
                 className="h-4 w-4 object-contain"
               />
             </button>
-            <button aria-label="Keranjang" className="ml-[5px] hover:opacity-80 transition-opacity">
+            <button
+              aria-label="Keranjang"
+              className="ml-[5px] hover:opacity-80 transition-opacity"
+            >
               <Image
                 src={keranjangIcon}
                 alt="Keranjang"

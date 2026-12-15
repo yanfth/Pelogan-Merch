@@ -4,6 +4,7 @@ import { Journal } from "@/components/Journal";
 import { Merch } from "@/components/Merch";
 import { Music } from "@/components/Music";
 import { MusicVideo } from "@/components/MusicVideo";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SocialFeed } from "@/components/SocialFeed";
 import { StickerDivider } from "@/components/StickerDivider";
 import { TarucingCakra } from "@/components/TarucingCakra";
@@ -12,20 +13,36 @@ import { Tour } from "@/components/Tour";
 
 export default function Home() {
   return (
-    <>
+    <div className="overflow-x-hidden">
       <Hero />
-      <About />
+      <ScrollReveal direction="left">
+        <About />
+      </ScrollReveal>
       <StickerDivider />
-      <Music />
+      <ScrollReveal direction="right">
+        <Music />
+      </ScrollReveal>
       <StickerDivider />
-      <Journal />
-      <MusicVideo />
-      <Tour />
-      <Merch />
+      <ScrollReveal direction="down">
+        <Journal />
+      </ScrollReveal>
+      <ScrollReveal direction="left">
+        <MusicVideo />
+      </ScrollReveal>
+      <ScrollReveal direction="right">
+        <Tour />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
+        <Merch />
+      </ScrollReveal>
       <Ticker />
-      <TarucingCakra />
-      <SocialFeed />
+      <ScrollReveal direction="down">
+        <TarucingCakra />
+      </ScrollReveal>
+      <ScrollReveal direction="left">
+        <SocialFeed />
+      </ScrollReveal>
       <StickerDivider />
-    </>
+    </div>
   );
 }

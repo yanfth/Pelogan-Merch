@@ -1,40 +1,28 @@
-export function StickerDivider() {
-  const icons = ["🌴", "🏄", "🎸", "⛵", "🐚", "⚓", "🥁", "🌊", "🥥", "☀️"];
+import Image from "next/image";
+import macan1 from "./Assets/Macan1.png";
+import macan2 from "./Assets/Macan2.png";
+import macan3 from "./Assets/Macan3.png";
+import macan4 from "./Assets/Macan4.png";
 
-  // === TEMPAT FOTO DARI FOLDER public/assets (DINONAKTIFKAN SEMENTARA) ===
-  // Untuk mengaktifkan: hapus komentar pada `images` dan bagian `<img ... />` di bawah,
-  // lalu beri komentar pada bagian `icons`.
-  // const images = [
-  //   "/assets/foto-1.png",
-  //   "/assets/foto-2.png",
-  //   "/assets/foto-3.png",
-  //   "/assets/foto-4.png",
-  //   "/assets/foto-5.png",
-  // ];
+export function StickerDivider() {
+  const images = [macan1, macan2, macan3, macan4];
+
+  // Ulangi pola 1-4 agar memenuhi lebar layar, lalu gandakan 2x untuk loop marquee
+  const pattern = [...images, ...images, ...images, ...images];
 
   return (
     <div className="w-full overflow-hidden py-8 border-y border-zinc-100 select-none">
-      <div className="animate-marquee items-center gap-16 text-2xl opacity-85">
-        {/* Sementara menggunakan Icon */}
-        {[...icons, ...icons].map((icon, i) => (
-          <span
-            key={i}
-            className="shrink-0 hover:grayscale transition-all"
-          >
-            {icon}
-          </span>
-        ))}
-
-        {/* Kode Gambar dari folder /assets (Dinonaktifkan sementara)
-        {[...images, ...images].map((src, i) => (
-          <img
+      <div className="animate-marquee items-center gap-16 pr-16 opacity-85">
+        {[...pattern, ...pattern].map((src, i) => (
+          <Image
             key={i}
             src={src}
-            alt={`Sticker ${i + 1}`}
-            className="h-10 w-10 shrink-0 object-contain hover:grayscale transition-all"
+            alt={`Macan ${(i % images.length) + 1}`}
+            width={55}
+            height={55}
+            className="h-12 w-12 shrink-0 object-contain hover:grayscale transition-all"
           />
         ))}
-        */}
       </div>
     </div>
   );

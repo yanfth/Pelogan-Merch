@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import logoFooter from "./Assets/LogoFooter.png";
 
 export function Footer() {
   return (
@@ -9,14 +11,12 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         {/* Bagian Atas: Logo Tengah, Deskripsi & Ikon Sosial Media */}
         <div className="flex flex-col items-center text-center mb-14">
-          {/* Logo Script/Retro The Panturas (Ganti dengan <Image src="/logo-panturas.png" ... /> jika aset sudah ada) */}
           <div className="mb-5">
-            <span className="font-sans text-3xl md:text-4xl font-black italic tracking-tighter text-white">
-              <span className="block text-[10px] not-italic tracking-widest mb-[-10px] mr-14">
-                the
-              </span>
-              Panturas
-            </span>
+            <Image
+              src={logoFooter}
+              alt="Pelogan 2911"
+              className="h-30 w-auto object-contain"
+            />
           </div>
 
           <p className="text-xs leading-relaxed text-zinc-200 max-w-md mb-7">
@@ -203,7 +203,10 @@ export function Footer() {
         {/* Bagian Bawah: Navigasi Footer & Copyright */}
         <div className="pt-10 mt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px]">
           <nav className="flex flex-wrap justify-center md:justify-start gap-6">
-            <Link href="/" className="text-zinc-500 hover:text-white transition">
+            <Link
+              href="/"
+              className="text-zinc-500 hover:text-white transition"
+            >
               Home
             </Link>
             <Link
