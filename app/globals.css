@@ -39,3 +39,50 @@ body {
   width: max-content;
   animation: marquee 20s linear infinite;
 }
+
+@keyframes macan-wave {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(80px) translateY(-18px);
+  }
+  50% {
+    transform: translateX(0) translateY(6px);
+  }
+  75% {
+    transform: translateX(-80px) translateY(-18px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.animate-macan-wave {
+  animation: macan-wave 4s ease-in-out infinite;
+}
+
+@keyframes macan-surf {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  45% {
+    transform: rotate(-14deg);
+  }
+  65% {
+    transform: rotate(0deg);
+  }
+  95% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-macan-surf {
+  animation: macan-surf 5.5s ease-in-out infinite;
+}
