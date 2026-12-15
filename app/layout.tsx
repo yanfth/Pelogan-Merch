@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "THE PANTURAS",
-    template: "%s | THE PANTURAS",
+    default: "Pelogan 2911",
+    template: "%s | Pelogan 2911",
   },
   description:
     "Official website of The Panturas / Pelogan — Music, Journal, Tour, and Merchandise.",
