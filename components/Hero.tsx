@@ -1,5 +1,5 @@
 import Image from "next/image";
-import macan3d from "./Assets/Macan3d.png";
+import macan3d from "./Assets/png/Macan3d.png";
 
 export function Hero() {
   return (

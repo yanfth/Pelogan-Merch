@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import keranjangIcon from "./Assets/Keranjang.png";
-import logoText from "./Assets/LogoText.png";
-import profileIcon from "./Assets/Profile.png";
+import keranjangIcon from "./Assets/png/Keranjang.png";
+import logoText from "./Assets/png/LogoText.png";
+import profileIcon from "./Assets/png/Profile.png";
 
 const navItems = [
   { label: "Home", href: "/" },
