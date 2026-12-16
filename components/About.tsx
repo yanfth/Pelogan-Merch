@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { PillButton } from "@/components/PillButton";
+import peloganMerchBadge from "./Assets/png/Pelogan Official Merch.png";
 
 const members = [
   { name: "Abyan Zaki Nabilio", role: "Vokal & Gitar" },
@@ -28,11 +30,13 @@ export function About({ full = false }: { full?: boolean }) {
         </div>
 
         <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          {/* Stempel Melingkar di Pojok Kiri Atas Foto */}
-          <div className="hidden md:flex absolute -top-6 -left-6 z-10 w-20 h-20 rounded-full border border-dashed border-zinc-800 bg-white/90 items-center justify-center text-center p-2 rotate-[-12deg]">
-            <span className="font-mono text-[8px] font-bold uppercase leading-tight">
-              JATINANGOR SURF ROCK •
-            </span>
+          {/* Badge Pelogan Official Merch Berputar 360 Derajat */}
+          <div className="hidden md:flex absolute -top-15 -left-18 z-10 w-45 h-45 items-center justify-center pointer-events-none">
+            <Image
+              src={peloganMerchBadge}
+              alt="Pelogan Official Merch"
+              className="w-full h-full object-contain animate-[spin_10s_linear_infinite]"
+            />
           </div>
 
           {/* Kolom Kiri: Foto Persegi */}
