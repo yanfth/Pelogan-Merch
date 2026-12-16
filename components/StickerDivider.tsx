@@ -1,8 +1,8 @@
 import Image from "next/image";
-import macan1 from "./Assets/Macan1.png";
-import macan2 from "./Assets/Macan2.png";
-import macan3 from "./Assets/Macan3.png";
-import macan4 from "./Assets/Macan4.png";
+import macan1 from "./Assets/png/Macan1.png";
+import macan2 from "./Assets/png/Macan2.png";
+import macan3 from "./Assets/png/Macan3.png";
+import macan4 from "./Assets/png/Macan4.png";
 
 export function StickerDivider() {
   const images = [macan1, macan2, macan3, macan4];
