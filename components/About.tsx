@@ -3,10 +3,10 @@ import { PillButton } from "@/components/PillButton";
 import peloganMerchBadge from "./Assets/png/Pelogan Official Merch.png";
 
 const members = [
-  { name: "Abyan Zaki Nabilio", role: "Vokal & Gitar" },
-  { name: "Rizal Taufik", role: "Gitar" },
-  { name: "Bagus 'Gogon' Patria", role: "Bass" },
-  { name: "Surya Fikri Asshidiq", role: "Drum" },
+  { name: "Agil Boy Ahmada", role: "Vokal & Gitar" },
+  { name: "Panji Nasrulloh", role: "Gitar" },
+  { name: "Yakobus Nugroho Unas", role: "Bass" },
+  { name: "Muhammad Arif Rahman", role: "Drum" },
 ];
 
 export function About({ full = false }: { full?: boolean }) {
@@ -31,7 +31,7 @@ export function About({ full = false }: { full?: boolean }) {
 
         <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Badge Pelogan Official Merch Berputar 360 Derajat */}
-          <div className="hidden md:flex absolute -top-15 -left-18 z-10 w-45 h-45 items-center justify-center pointer-events-none">
+          <div className="flex absolute -top-8 -left-4 md:-top-15 md:-left-18 z-10 w-24 h-24 md:w-45 md:h-45 items-center justify-center pointer-events-none">
             <Image
               src={peloganMerchBadge}
               alt="Pelogan Official Merch"
