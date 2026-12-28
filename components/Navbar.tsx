@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import keranjangIcon from "./Assets/png/Keranjang.png";
 import logoText from "./Assets/png/LogoText.png";
-import profileIcon from "./Assets/png/Profile.png";
+import menuIcon from "./Assets/png/Menu.png";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -53,18 +53,6 @@ export function Navbar() {
 
           <div className="flex items-center gap-3 font-mono text-xs">
             <button
-              aria-label="Profile"
-              className="hover:opacity-80 transition-opacity"
-            >
-              <Image
-                src={profileIcon}
-                alt="Profile"
-                width={16}
-                height={16}
-                className="h-4 w-4 object-contain"
-              />
-            </button>
-            <button
               aria-label="Keranjang"
               className="ml-[5px] hover:opacity-80 transition-opacity"
             >
@@ -81,16 +69,22 @@ export function Navbar() {
               aria-label="Toggle Menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="md:hidden ml-1 border border-zinc-700 px-2 py-0.5 text-[10px] uppercase tracking-wider hover:border-white"
+              className="md:hidden ml-1 p-1 hover:opacity-80 transition-opacity"
             >
-              {menuOpen ? "Close" : "Menu"}
+              <Image
+                src={menuIcon}
+                alt="Menu"
+                width={20}
+                height={20}
+                className="h-5 w-5 object-contain"
+              />
             </button>
           </div>
         </div>
       </div>
 
       {menuOpen && (
-        <nav className="md:hidden mt-3 pt-3 border-t border-zinc-800 flex flex-col gap-3 font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+        <nav className="md:hidden absolute left-0 right-0 top-full bg-black/80 backdrop-blur-md border-t border-zinc-800 px-6 py-4 flex flex-col items-end text-right gap-3 font-mono text-[11px] uppercase tracking-wider text-zinc-300 shadow-lg">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
