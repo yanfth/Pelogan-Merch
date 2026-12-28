@@ -125,7 +125,7 @@ export function Merch({ full = false }: { full?: boolean }) {
       // Abaikan jika kuota storage penuh
     }
     window.dispatchEvent(
-      new CustomEvent("cart-count-updated", { detail: cart.length })
+      new CustomEvent("cart-count-updated", { detail: cart.length }),
     );
   }, [cart]);
 

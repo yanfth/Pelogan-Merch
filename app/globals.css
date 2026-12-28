@@ -66,23 +66,17 @@ body {
   0% {
     transform: rotate(0deg);
   }
-  20% {
+  25% {
     transform: rotate(14deg);
   }
-  45% {
+  75% {
     transform: rotate(-14deg);
   }
-  65% {
-    transform: rotate(0deg);
-  }
-  95% {
-    transform: rotate(360deg);
-  }
   100% {
-    transform: rotate(360deg);
+    transform: rotate(0deg);
   }
 }
 
 .animate-macan-surf {
-  animation: macan-surf 5.5s ease-in-out infinite;
+  animation: macan-surf 4s ease-in-out infinite;
 }
