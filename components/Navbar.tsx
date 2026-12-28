@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import keranjangIcon from "./Assets/Keranjang.png";
-import logoText from "./Assets/LogoText.png";
-import menuIcon from "./Assets/Menu.png";
+import { useState } from "react";
+import keranjangIcon from "./Assets/png/Keranjang.png";
+import logoText from "./Assets/png/LogoText.png";
+import menuIcon from "./Assets/png/Menu.png";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -74,9 +74,8 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3 font-mono text-xs">
+          <div className="flex items-center gap-3 font-mono text-xs">
             <button
-              type="button"
               aria-label="Keranjang"
               onClick={() => window.dispatchEvent(new Event("open-merch-cart"))}
               className="relative ml-[5px] hover:opacity-80 transition-opacity"
@@ -88,11 +87,21 @@ export function Navbar() {
                 height={16}
                 className="h-4 w-4 object-contain"
               />
-              {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
-                  {cartCount}
-                </span>
-              )}
+            </button>
+            <button
+              type="button"
+              aria-label="Toggle Menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="md:hidden ml-1 p-1 hover:opacity-80 transition-opacity"
+            >
+              <Image
+                src={menuIcon}
+                alt="Menu"
+                width={20}
+                height={20}
+                className="h-5 w-5 object-contain"
+              />
             </button>
           </div>
 
@@ -115,7 +124,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav className="md:hidden absolute left-0 right-0 top-full bg-black/85 backdrop-blur-md border-t border-zinc-800 px-6 py-4 flex flex-col items-end text-right gap-3 font-mono text-[11px] uppercase tracking-wider text-zinc-300 shadow-lg">
+        <nav className="md:hidden absolute left-0 right-0 top-full bg-black/80 backdrop-blur-md border-t border-zinc-800 px-6 py-4 flex flex-col items-end text-right gap-3 font-mono text-[11px] uppercase tracking-wider text-zinc-300 shadow-lg">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
