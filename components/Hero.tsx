@@ -11,17 +11,17 @@ const slides = [
   {
     src: heroPhoto,
     alt: "Pelogan2911 Crew 1",
-    position: "object-[center_50%]",
+    position: "md:object-[center_50%]",
   },
   {
     src: heroPhoto2,
     alt: "Pelogan2911 Crew 3",
-    position: "object-[center_calc(60%_-_-220px)]",
+    position: "md:object-[center_35%]",
   },
   {
     src: heroPhoto3,
     alt: "Pelogan2911 Crew 4",
-    position: "object-[center_calc(60%_-_-180px)]",
+    position: "md:object-[center_40%]",
   },
 ];
 
@@ -41,7 +41,7 @@ export function Hero() {
     setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
 
   return (
-    <section className="relative w-full h-[360px] md:h-[540px] bg-zinc-800 overflow-hidden flex items-center justify-center">
+    <section className="relative w-full aspect-[15/10] md:aspect-auto md:h-[540px] bg-zinc-800 overflow-hidden flex items-center justify-center">
       {/* Foto Band Utama (Slider) */}
       {slides.map((slide, idx) => (
         <Image
@@ -49,7 +49,7 @@ export function Hero() {
           src={slide.src}
           alt={slide.alt}
           fill
-          className={`object-cover ${slide.position} transition-opacity duration-1000 ${
+          className={`object-cover object-center ${slide.position} transition-opacity duration-1000 ${
             idx === current ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
           priority={idx === 0}
