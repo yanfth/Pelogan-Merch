@@ -1,66 +1,91 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { PillButton } from "@/components/PillButton";
+
+const TARGET_DATE = new Date("2027-01-03T00:00:00+07:00").getTime();
 
 const gigs = [
   {
-    show: "Pesta Pora 2026",
-    time: "20 SEP 2026 • 21:00",
-    loc: "Gambir Expo, Jakarta",
-    status: "Tickets Available",
+    show: "Banyu Langit Expo",
+    time: "3 Januari 2026 • 08.00",
+    loc: "Jl.Proklamasi Gresik Jawatimur Indonesia",
+    status: "Incoming",
   },
   {
-    show: "Swara Prambanan",
-    time: "04 OKT 2026 • 20:30",
-    loc: "Candi Prambanan, Yogyakarta",
-    status: "Tickets Available",
-  },
-  {
-    show: "Cherrypop Festival",
-    time: "18 OKT 2026 • 19:45",
-    loc: "Lapangan Panahan, Bandung",
-    status: "Limited",
-  },
-  {
-    show: "Soundrenaline",
-    time: "02 NOV 2026 • 22:00",
-    loc: "GWK Cultural Park, Bali",
-    status: "Tickets Available",
-  },
-  {
-    show: "Galura Pesisir Tour - Surabaya",
-    time: "14 NOV 2026 • 20:00",
-    loc: "Jatim Expo, Surabaya",
-    status: "Tickets Available",
-  },
-  {
-    show: "Galura Pesisir Tour - Semarang",
-    time: "21 NOV 2026 • 20:00",
-    loc: "Marina Convention Center, Semarang",
-    status: "Coming Soon",
+    show: "Banyu Langit Expo",
+    time: "4 Januari 2026 • 08.00",
+    loc: "Jl.Proklamasi Gresik Jawatimur Indonesia",
+    status: "Incoming",
   },
 ];
 
 export function Tour({ full = false }: { full?: boolean }) {
   const visibleGigs = full ? gigs : gigs.slice(0, 4);
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const updateCountdown = () => {
+      const diff = Math.max(0, TARGET_DATE - Date.now());
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      });
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <section id="tour" className="py-20 px-6">
       <div className="mx-auto max-w-4xl relative">
         <div className="text-center mb-12">
           <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-1">
-            UPCOMING GIGS
+            UPCOMING STORE
           </p>
           {full ? (
             <h1 className="text-2xl md:text-3xl font-black uppercase">
-              SHOW DATES
+              LAUNCHING MERCH DATE
             </h1>
           ) : (
             <h2 className="text-2xl md:text-3xl font-black uppercase">
-              SHOW DATES
+              LAUNCHING MERCH DATE
             </h2>
           )}
           <p className="font-mono text-[11px] text-zinc-500 mt-1">
-            Jadwal penampilan langsung terdekat kami di kota Anda.
+            Jadwal Penjualan Offline Pelogan Merch.
           </p>
+        </div>
+
+        {/* Countdown Menuju 3 Januari 2027 */}
+        <div className="mb-10 grid grid-cols-4 gap-3 max-w-md mx-auto">
+          {[
+            { label: "Hari", value: timeLeft.days },
+            { label: "Jam", value: timeLeft.hours },
+            { label: "Menit", value: timeLeft.minutes },
+            { label: "Detik", value: timeLeft.seconds },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="border border-zinc-200 bg-white py-3 px-2 text-center"
+            >
+              <span className="block font-['Bitcube',monospace] text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900">
+                {String(item.value).padStart(2, "0")}
+              </span>
+              <span className="block font-mono text-[10px] uppercase tracking-widest text-zinc-400 mt-1">
+                {item.label}
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Header Kolom Tabel */}

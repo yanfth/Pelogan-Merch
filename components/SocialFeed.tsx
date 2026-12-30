@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import pelogan3 from "./Assets/Foto/Pelogan3.jpeg";
 
 export function SocialFeed() {
   const [activeTab, setActiveTab] = useState<"photos" | "videos">("photos");
@@ -9,41 +11,17 @@ export function SocialFeed() {
     <section className="py-12 px-6">
       <div className="mx-auto max-w-3xl text-center">
         <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-1">
-          @THEPANTURAS
+          @peloganmerch2911
         </p>
-        <h2 className="text-2xl font-black mb-4">The Panturas</h2>
-
-        {/* Tab Switcher */}
-        <div className="inline-flex border border-zinc-800 mb-8 font-mono text-[11px]">
-          <button
-            onClick={() => setActiveTab("photos")}
-            className={`px-5 py-1.5 uppercase ${
-              activeTab === "photos"
-                ? "bg-black text-white"
-                : "bg-white text-black"
-            }`}
-          >
-            Photos
-          </button>
-          <button
-            onClick={() => setActiveTab("videos")}
-            className={`px-5 py-1.5 uppercase ${
-              activeTab === "videos"
-                ? "bg-black text-white"
-                : "bg-white text-black"
-            }`}
-          >
-            Videos
-          </button>
-        </div>
+        <h2 className="text-2xl font-black mb-4">Pelogan 2911</h2>
 
         {/* Preview Gambar Tengah */}
-        <div className="max-w-xs mx-auto aspect-square bg-zinc-100 border border-zinc-200 flex items-center justify-center mb-6">
-          <span className="font-mono text-xs text-zinc-400">
-            {activeTab === "photos"
-              ? "[ Instagram Photo Feed ]"
-              : "[ Instagram Reels / Video ]"}
-          </span>
+        <div className="max-w-xs mx-auto aspect-square bg-zinc-100 border border-zinc-200 flex items-center justify-center mb-6 overflow-hidden">
+          <Image
+            src={pelogan3}
+            alt="Pelogan 2911 Instagram Feed"
+            className="w-full h-full object-cover"
+          />
         </div>
 
         {/* Tempelkan Link Instagram Anda di dalam tanda kutip href di bawah ini */}

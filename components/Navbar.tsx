@@ -10,10 +10,9 @@ import menuIcon from "./Assets/png/Menu.png";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Music", href: "/music" },
-  { label: "Journal", href: "/journal" },
+  { label: "Journal", href: "/music" },
   { label: "Tour", href: "/tour" },
-  { label: "Merch", href: "/merch" },
+  { label: "Store", href: "/merch" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -22,8 +21,8 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-black text-white px-6 py-3">
-      <div className="mx-auto max-w-6xl px-[7px] flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-black text-white px-3 md:px-4 py-3">
+      <div className="mx-auto max-w-7xl flex items-center justify-between">
         <Link href="/" className="flex items-center">
           <Image
             src={logoText}

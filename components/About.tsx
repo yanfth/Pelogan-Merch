@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PillButton } from "@/components/PillButton";
 import peloganMerchBadge from "./Assets/png/Pelogan Official Merch.png";
+import bandPhoto from "./Assets/Foto/Pelogan1.jpeg";
 
 const members = [
   { name: "Agil Boy Ahmada", role: "Vokal & Gitar" },
@@ -16,15 +17,15 @@ export function About({ full = false }: { full?: boolean }) {
         {/* Judul Dekoratif Atas */}
         <div className="text-center mb-10">
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 mb-1">
-            {full ? "BAND PROFILE & BIOGRAPHY" : "NEW RELEASE OUT NOW"}
+            {full ? "BAND PROFILE & BIOGRAPHY" : "New Article Release"}
           </p>
           {full ? (
             <h1 className="text-3xl md:text-4xl font-black uppercase tracking-wider text-amber-500">
-              GALURA TROPIKALIA
+              JAWARA PELANA
             </h1>
           ) : (
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-wider text-amber-500">
-              GALURA TROPIKALIA
+              JAWARA PELANA
             </h2>
           )}
         </div>
@@ -35,30 +36,30 @@ export function About({ full = false }: { full?: boolean }) {
             <Image
               src={peloganMerchBadge}
               alt="Pelogan Official Merch"
-              className="w-full h-full object-contain animate-[spin_10s_linear_infinite]"
+              className="w-full h-full object-contain animate-[spin_10s_linear_infinite_reverse]"
             />
           </div>
 
           {/* Kolom Kiri: Foto Persegi */}
-          <div className="md:col-span-6 aspect-square bg-emerald-900/10 border border-zinc-200 flex items-center justify-center p-6">
-            <span className="font-mono text-xs text-zinc-400 text-center">
-              [ Foto Band - Galura Tropikalia ]
-            </span>
+          <div className="md:col-span-6 aspect-square bg-emerald-900/10 border border-zinc-200 flex items-center justify-center overflow-hidden">
+            <Image
+              src={bandPhoto}
+              alt="Foto Band - Galura Tropikalia"
+              className="w-full h-full object-cover"
+            />
           </div>
 
           {/* Kolom Kanan: Deskripsi Monospace */}
           <div className="md:col-span-6 space-y-4">
-            <h3 className="text-xl font-black tracking-tight">The Panturas</h3>
+            <h3 className="text-xl font-black tracking-tight">Jawara Pelana</h3>
             <p className="font-mono text-xs leading-relaxed text-zinc-600">
-              The Panturas adalah kuartet surf rock kontemporer asal Jatinangor
-              yang memadukan energi musik selancar klasik dengan sentuhan budaya
-              pesisir Nusantara, Sunda, hingga irama tropis yang hangat dan
-              penuh cerita.
+              Pelogan merupakan merch store band lokal, yang mengkolaborasikan
+              nuansa budaya tradisional kedalam sebuah merch. Yang nantinya akan
+              menjadi sebuah karya seni pakai yang bisa digunakan dikeseharian.
             </p>
             <p className="font-mono text-xs leading-relaxed text-zinc-600">
-              Lewat eksplorasi bunyi gitar reverb yang khas dan lirik jenaka
-              maupun puitis, mereka terus membawa gelombang baru di kancah musik
-              independen.
+              Lewat kolaborasi ini nantinya akan menjadikan wadah bagi kesenian
+              tradisonal untuk bisa beradaptasi dengan budaya modern.
             </p>
             {!full && (
               <div className="pt-2">

@@ -1,6 +1,9 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import petrukVakansiImg from "./Assets/Catalog/Petruk Vakansi.png";
+import rampakSelancarImg from "./Assets/Catalog/Rampak Selancar.png";
 
 // Ganti dengan nomor WhatsApp toko Anda (format internasional tanpa +, contoh: 6281234567890)
 const WHATSAPP_NUMBER = "6285808806108";
@@ -14,6 +17,7 @@ interface Product {
   category: string;
   sizes: string[];
   desc: string;
+  image?: StaticImageData;
 }
 
 interface CartItem {
@@ -25,39 +29,23 @@ interface CartItem {
 const products: Product[] = [
   {
     id: 1,
-    name: "Little Shark Croptop by The Panturas",
+    name: "Petruk Vakansi by Pelogan2911",
     price: 250000,
-    priceLabel: "Rp 250.000",
+    priceLabel: "Rp 120.000",
     category: "Apparel",
     sizes: ["S", "M", "L", "XL"],
     desc: "Bahan katun combed 24s dengan sablon plastisol berkualitas tinggi. Nyaman dipakai harian maupun saat nonton konser.",
+    image: petrukVakansiImg,
   },
   {
     id: 2,
-    name: "Galura Tropikalia Heavyweight Tee",
+    name: "Rampak Selancar by Pelogan2911",
     price: 275000,
-    priceLabel: "Rp 275.000",
+    priceLabel: "Rp 120.000",
     category: "Apparel",
     sizes: ["S", "M", "L", "XL"],
     desc: "Kaos lengan pendek edisi rilisan Galura Tropikalia berbahan katun 20s heavyweight dengan grafis eksklusif.",
-  },
-  {
-    id: 3,
-    name: 'Ombak Banyu Asmara Vinyl 12"',
-    price: 450000,
-    priceLabel: "Rp 450.000",
-    category: "Music",
-    sizes: ["12 Inch"],
-    desc: "Piringan hitam edisi kolektor lengkap dengan booklet lirik dan catatan produksi eksklusif.",
-  },
-  {
-    id: 4,
-    name: "Pelogan Surf Club Tote Bag",
-    price: 150000,
-    priceLabel: "Rp 150.000",
-    category: "Accessories",
-    sizes: ["One Size"],
-    desc: "Tas kanvas tebal dengan jahitan kuat, siap menemani aktivitas harian dan konser Anda.",
+    image: rampakSelancarImg,
   },
 ];
 
@@ -68,7 +56,7 @@ function formatRupiah(amount: number) {
 function buildWhatsAppUrl(items: CartItem[]) {
   const lines = items.map(
     (item, idx) =>
-      `${idx + 1}. ${item.product.name}\n   Ukuran: ${item.size} | Jumlah: ${item.qty} | Subtotal: ${formatRupiah(
+      `${idx + 1}. ${item.product.name}\n   Harga: ${item.product.priceLabel} | Ukuran: ${item.size} | Jumlah: ${item.qty} | Subtotal: ${formatRupiah(
         item.product.price * item.qty,
       )}`,
   );
@@ -198,28 +186,36 @@ export function Merch({ full = false }: { full?: boolean }) {
           </p>
           {full ? (
             <h1 className="text-2xl font-black">
-              The Panturas Official Merchandise
+              Pelogan Official Merchendise
             </h1>
           ) : (
             <h2 className="text-2xl font-black">
-              The Panturas Official Merchandise
+              Pelogan Official Merchendise
             </h2>
           )}
         </div>
 
-        {/* Grid Katalog Produk */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-          {products.map((product) => (
+        {/* Grid Katalog Produk (2 Card Square di Tengah) */}
+        <div className="mx-auto max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {products.slice(0, 2).map((product) => (
             <button
               key={product.id}
               type="button"
               onClick={() => openDetail(product)}
-              className="group text-left border border-zinc-200 bg-white hover:border-black transition-colors flex flex-col"
+              className="group text-left border border-zinc-200 bg-white hover:border-black transition-colors flex flex-col aspect-square"
             >
-              <div className="aspect-square w-full bg-zinc-50 border-b border-zinc-200 flex items-center justify-center p-4">
-                <span className="font-mono text-[11px] text-zinc-400 text-center">
-                  [ Foto: {product.name} ]
-                </span>
+              <div className="flex-5 w-full bg-zinc-50 border-b border-zinc-200 flex items-center justify-center p-1.5 overflow-hidden">
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                  />
+                ) : (
+                  <span className="font-mono text-[11px] text-zinc-400 text-center">
+                    [ Foto: {product.name} ]
+                  </span>
+                )}
               </div>
               <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                 <div>
@@ -275,10 +271,18 @@ export function Merch({ full = false }: { full?: boolean }) {
               </button>
             </div>
 
-            <div className="aspect-video w-full bg-zinc-50 border border-zinc-200 flex items-center justify-center p-4">
-              <span className="font-mono text-xs text-zinc-400 text-center">
-                [ Foto Produk: {selectedProduct.name} ]
-              </span>
+            <div className="aspect-video w-full bg-zinc-50 border border-zinc-200 flex items-center justify-center p-1.5 overflow-hidden">
+              {selectedProduct.image ? (
+                <Image
+                  src={selectedProduct.image}
+                  alt={selectedProduct.name}
+                  className="w-full h-full object-contain"
+                />
+              ) : (
+                <span className="font-mono text-xs text-zinc-400 text-center">
+                  [ Foto Produk: {selectedProduct.name} ]
+                </span>
+              )}
             </div>
 
             <p className="font-mono text-xs text-zinc-600 leading-relaxed">
