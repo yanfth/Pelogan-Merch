@@ -166,7 +166,7 @@ export function Footer() {
                 href="mailto:thepanturas@gmail.com"
                 className="font-bold text-white hover:underline"
               >
-                thepanturas@gmail.com
+                pelogan2911.merch@gmail.com
               </a>
             </div>
           </div>
